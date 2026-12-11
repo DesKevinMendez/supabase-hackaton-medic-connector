@@ -10,13 +10,13 @@ const { class: className = '' } = Astro.props
   target="_blank"
   rel="noopener noreferrer"
   class:list={[
-    'inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:border-emerald-400 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500',
+    'inline-flex items-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-fg transition hover:border-brand/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
     className,
   ]}
 >
-  <svg class="h-5 w-5" viewBox="0 0 109 113" aria-hidden="true">
+  <svg class="h-4 w-4" viewBox="0 0 109 113" aria-hidden="true">
     <path d="M63.7 110.3c-2.9 3.6-8.7 1.6-8.8-3L54.1 40h46.2c8.4 0 13.1 9.7 7.9 16.3l-44.5 54Z" fill="#3ecf8e" />
     <path d="M45.3 2.1c2.9-3.6 8.7-1.6 8.8 3l.4 67.3H8.9C.5 72.4-4.2 62.7 1 56.1l44.3-54Z" fill="#3ecf8e" />
   </svg>
-  <span>Powered by <span class="text-supabase">Supabase</span></span>
+  <span>Powered by <span class="text-brand">Supabase</span></span>
 </a>

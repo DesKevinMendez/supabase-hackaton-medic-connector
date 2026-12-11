@@ -2,13 +2,29 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-supabase: #3ecf8e;
+
+  /* Paleta oscura estilo supabase.com */
+  --color-brand: #3ecf8e;
+  --color-brand-600: #24b47e;
+  --color-brand-900: #0f3a28;
+  --color-ink: #121212;
+  --color-ink-2: #171717;
+  --color-surface: #1c1c1c;
+  --color-surface-2: #232323;
+  --color-line: #2e2e2e;
+  --color-line-strong: #3e3e3e;
+  --color-fg: #ededed;
+  --color-muted: #a1a1a1;
+  --color-subtle: #7e7e7e;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19,4 +35,120 @@ html {
 
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+::selection {
+  background: rgb(62 207 142 / 0.3);
+  color: #fff;
+}
+
+@layer components {
+  /* Patrón de rejilla tenue */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .glow-green {
+    background: radial-gradient(closest-side, rgb(62 207 142 / 0.28), rgb(62 207 142 / 0.08) 55%, transparent);
+  }
+
+  /* Tarjetas bento con brillo verde al pasar el cursor */
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-line);
+    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-ink-2) 100%);
+    transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(600px circle at 50% 0%, rgb(62 207 142 / 0.12), transparent 45%);
+    transition: opacity 200ms ease;
+  }
+  .card:hover {
+    border-color: rgb(62 207 142 / 0.55);
+    box-shadow: 0 0 0 1px rgb(62 207 142 / 0.12), 0 10px 40px -12px rgb(62 207 142 / 0.25);
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .icon-chip {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface-2);
+    color: var(--color-brand);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--color-brand-600);
+    border: 1px solid var(--color-brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #1f9d6d;
+  }
+  .btn-secondary {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-fg);
+  }
+  .btn-secondary:hover {
+    border-color: #5a5a5a;
+    background: #2a2a2a;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  .code-block {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .tok-k { color: #c792ea; }
+  .tok-f { color: #82aaff; }
+  .tok-s { color: #3ecf8e; }
+  .tok-c { color: #6b6b6b; font-style: italic; }
+  .tok-n { color: #f78c6c; }
+  .tok-p { color: #a1a1a1; }
 }

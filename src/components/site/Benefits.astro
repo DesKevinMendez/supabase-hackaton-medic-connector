@@ -5,43 +5,52 @@ import SectionHeading from './SectionHeading.astro'
 const families = [
   { icon: 'badge', t: 'Profesionales verificados', d: 'Cada cuidador pasa por una revisión de identidad y credenciales antes de postular.' },
   { icon: 'clock', t: 'Horarios flexibles', d: 'Visitas puntuales, turnos diarios, noches o fines de semana: tú decides.' },
-  { icon: 'chat', t: 'Comunicación directa', d: 'Chat en tiempo real con el profesional y avisos de cada visita.' },
-  { icon: 'clipboard', t: 'Seguimiento del cuidado', d: 'Historial de servicios y notas en un solo lugar para toda la familia.' },
+  { icon: 'chat', t: 'Comunicación directa', d: 'Avisos en tiempo real cuando alguien se postula a tu solicitud.' },
+  { icon: 'clipboard', t: 'Todo en un lugar', d: 'Solicitudes, postulaciones e historial de servicios para toda la familia.' },
 ]
 const pros = [
   { icon: 'map', t: 'Trabajo cerca de ti', d: 'Recibe solicitudes filtradas por tu zona y especialidad.' },
-  { icon: 'calendar', t: 'Tú pones la agenda', d: 'Define tu disponibilidad y acepta solo lo que te conviene.' },
+  { icon: 'calendar', t: 'Tú pones la agenda', d: 'Postula solo a los horarios que te convienen.' },
   { icon: 'trending', t: 'Haz crecer tu reputación', d: 'Las reseñas positivas te dan visibilidad ante más familias.' },
-  { icon: 'wallet', t: 'Cobros sin complicaciones', d: 'Pagos seguros y transparentes, sin perseguir a nadie.' },
+  { icon: 'wallet', t: 'Tu tarifa, tus reglas', d: 'Propón tu precio en cada postulación, sin intermediarios opacos.' },
+]
+const groups = [
+  { title: 'Para pacientes y familias', icon: 'users', cta: { href: '/app/register?rol=familia', label: 'Publicar una solicitud' }, items: families },
+  { title: 'Para profesionales de la salud', icon: 'stethoscope', cta: { href: '/app/register?rol=profesional', label: 'Crear perfil profesional' }, items: pros },
 ]
 ---
 
-<section id="beneficios" aria-labelledby="beneficios-title" class="bg-slate-50 py-20 sm:py-28">
+<section id="beneficios" aria-labelledby="beneficios-title" class="border-b border-line bg-ink-2 py-20 sm:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <SectionHeading
       id="beneficios-title"
       eyebrow="Beneficios"
       title="Pensado para quienes cuidan y para quienes confían"
     />
-    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+    <div class="mt-14 grid gap-4 lg:grid-cols-2">
       {
-        [
-          { title: 'Para familias', items: families, color: 'text-teal-700 bg-teal-100' },
-          { title: 'Para profesionales de la salud', items: pros, color: 'text-emerald-700 bg-emerald-100' },
-        ].map((g) => (
-          <div>
-            <h3 class="font-display text-xl font-bold text-slate-900">{g.title}</h3>
-            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-              {g.items.map((b) => (
-                <li class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <span class={`flex h-11 w-11 items-center justify-center rounded-xl ${g.color}`}>
-                    <Icon name={b.icon} class="h-6 w-6" />
-                  </span>
-                  <p class="mt-4 font-semibold text-slate-900">{b.t}</p>
-                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{b.d}</p>
-                </li>
-              ))}
-            </ul>
+        groups.map((g) => (
+          <div class="card p-6 sm:p-8">
+            <div class="relative">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <h3 class="flex items-center gap-3 text-xl font-medium text-fg">
+                  <span class="icon-chip"><Icon name={g.icon} class="h-5 w-5" /></span>
+                  {g.title}
+                </h3>
+                <a href={g.cta.href} class="inline-flex items-center gap-1 text-sm text-brand hover:underline">
+                  {g.cta.label} <Icon name="arrow" class="h-4 w-4" />
+                </a>
+              </div>
+              <ul class="mt-6 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+                {g.items.map((b) => (
+                  <li class="bg-ink-2 p-5">
+                    <Icon name={b.icon} class="h-5 w-5 text-brand" />
+                    <p class="mt-3 font-medium text-fg">{b.t}</p>
+                    <p class="mt-1 text-sm leading-relaxed">{b.d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ))
       }

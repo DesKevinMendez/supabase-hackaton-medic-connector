@@ -1,23 +1,27 @@
 ---
 interface Props {
-  light?: boolean
+  class?: string
 }
-const { light = false } = Astro.props
+const { class: className = '' } = Astro.props
 ---
 
-<a href="/" class="inline-flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600" aria-label="CuidaRed, inicio">
-  <svg class="h-9 w-9" viewBox="0 0 40 40" aria-hidden="true">
+<a
+  href="/"
+  class:list={['inline-flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand', className]}
+  aria-label="MediConnector, inicio"
+>
+  <svg class="h-7 w-7" viewBox="0 0 40 40" aria-hidden="true">
     <defs>
       <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#14b8a6" />
-        <stop offset="1" stop-color="#059669" />
+        <stop offset="0" stop-color="#3ecf8e" />
+        <stop offset="1" stop-color="#24b47e" />
       </linearGradient>
     </defs>
-    <rect width="40" height="40" rx="12" fill="url(#logo-g)" />
-    <path d="M20 30s-9-5.4-9-12.2A5 5 0 0 1 20 15a5 5 0 0 1 9 2.8C29 24.6 20 30 20 30Z" fill="#fff" />
-    <path d="M18.5 18.5h3v2.5H24v3h-2.5V26h-3v-2h-2.5v-3h2.5z" fill="#0d9488" transform="translate(0 -1.5)" />
+    <rect width="40" height="40" rx="10" fill="url(#logo-g)" />
+    <path d="M20 30s-9-5.4-9-12.2A5 5 0 0 1 20 15a5 5 0 0 1 9 2.8C29 24.6 20 30 20 30Z" fill="#121212" />
+    <path d="M18.5 18.5h3v2.5H24v3h-2.5V26h-3v-2h-2.5v-3h2.5z" fill="#3ecf8e" transform="translate(0 -1.5)" />
   </svg>
-  <span class:list={['font-display text-xl font-extrabold tracking-tight', light ? 'text-white' : 'text-slate-900']}>
-    Cuida<span class={light ? 'text-teal-300' : 'text-teal-600'}>Red</span>
+  <span class="text-lg font-semibold tracking-tight text-fg">
+    Medi<span class="text-brand">Connector</span>
   </span>
 </a>
