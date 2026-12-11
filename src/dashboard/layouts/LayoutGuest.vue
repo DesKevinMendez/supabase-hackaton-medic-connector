@@ -5,7 +5,7 @@
         <span class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-600 text-white">
           <IconHeartHandshake :size="32" />
         </span>
-        <p class="text-xl font-bold text-gray-900 dark:text-white">CuidaRed</p>
+        <p class="text-xl font-bold text-gray-900 dark:text-white">MediConnector</p>
       </a>
       <div class="flex w-full justify-center text-base text-gray-900 dark:text-gray-100">
         <RouterView />

@@ -6,5 +6,5 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --ds-color-primary: #0d9488;
+  --ds-color-primary: #24b47e;
 }

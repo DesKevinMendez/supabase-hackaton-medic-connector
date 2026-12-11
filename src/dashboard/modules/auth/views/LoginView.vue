@@ -2,7 +2,7 @@
   <Card class="w-full max-w-md">
     <div class="mb-8 text-center">
       <h1 class="mb-2 text-3xl font-bold text-gray-900 dark:text-white">Iniciar sesión</h1>
-      <p class="text-sm text-gray-600 dark:text-gray-400">Accede a tu cuenta de CuidaRed</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400">Accede a tu cuenta de MediConnector</p>
     </div>
 
     <WarningAlert v-if="generalError" class="mb-6">{{ generalError }}</WarningAlert>
