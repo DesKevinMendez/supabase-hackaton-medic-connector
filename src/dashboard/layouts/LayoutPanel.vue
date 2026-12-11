@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { IconLayoutDashboard, IconLogout, IconClipboardList, IconUser, IconSearch } from '@tabler/icons-vue'
+import { IconLayoutDashboard, IconLogout, IconClipboardList, IconUser, IconSearch, IconClipboardCheck } from '@tabler/icons-vue'
 import { Navbar, Sidebar, SnackBar, UserProfileDropdown, useSidebar } from 'ornito'
 import type { DropdownMenuItem, RoutesLink } from 'ornito'
 import { useAuth } from '../core/composables/useAuth'
@@ -18,7 +18,10 @@ const logo = '/favicon.svg'
 const menu = computed<RoutesLink[]>(() => [
   { route: '/', name: 'Inicio', icon: IconLayoutDashboard },
   ...(role.value === 'patient' ? [{ route: '/requests', name: 'Mis solicitudes', icon: IconClipboardList }] : []),
-  ...(role.value === 'caregiver' ? [{ route: '/opportunities', name: 'Solicitudes disponibles', icon: IconSearch }] : []),
+  ...(role.value === 'caregiver' ? [
+    { route: '/opportunities', name: 'Solicitudes disponibles', icon: IconSearch },
+    { route: '/applications', name: 'Mis postulaciones', icon: IconClipboardCheck },
+  ] : []),
   { route: '/profile', name: 'Mi perfil', icon: IconUser },
 ])
 

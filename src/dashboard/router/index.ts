@@ -27,6 +27,7 @@ const router = createRouter({
         { path: 'requests/:id/edit', name: 'requests.edit', component: () => import('../modules/requests/views/PatientRequestsView.vue'), meta: { role: 'patient' } },
         { path: 'profile', name: 'profile', component: () => import('../modules/profile/views/ProfileView.vue') },
         { path: 'opportunities', name: 'opportunities', component: () => import('../modules/opportunities/views/OpenRequestsView.vue'), meta: { role: 'caregiver' } },
+        { path: 'applications', name: 'applications', component: () => import('../modules/applications/views/MyApplicationsView.vue'), meta: { role: 'caregiver' } },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: { name: 'dashboard' } },
