@@ -45,8 +45,8 @@
       </Card>
 
       <Card title="Accesos rápidos">
-        <div class="space-y-3">
-          <BaseButton v-for="link in quickLinks" :key="link.to" variant="outline" :icon="link.icon" :to="link.to">
+        <div class="flex flex-wrap gap-3">
+          <BaseButton v-for="link in quickLinks" :key="link.label" size="auto" variant="outline" :icon="link.icon" :to="link.to">
             {{ link.label }}
           </BaseButton>
         </div>
