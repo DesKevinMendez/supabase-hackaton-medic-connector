@@ -7,6 +7,25 @@
 
     <WarningAlert v-if="generalError" class="mb-6">{{ generalError }}</WarningAlert>
 
+    <div class="mb-6 rounded-lg border border-primary-300 bg-primary-50 p-4 dark:border-primary-800 dark:bg-primary-900/20">
+      <p class="mb-1 text-sm font-semibold text-gray-900 dark:text-white">Cuentas de demostración</p>
+      <p class="mb-3 text-xs text-gray-600 dark:text-gray-400">
+        Elige una cuenta para llenar los datos y luego inicia sesión.
+        Contraseña: <code class="font-mono font-semibold text-gray-900 dark:text-white">{{ DEMO_PASSWORD }}</code>
+      </p>
+      <div class="space-y-2">
+        <div v-for="account in demoAccounts" :key="account.email" class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ account.label }}</p>
+            <p class="truncate font-mono text-xs text-gray-600 dark:text-gray-400">{{ account.email }}</p>
+          </div>
+          <BaseButton size="small" :variant="form.email === account.email ? 'primary' : 'primary-outline'" class="shrink-0" @click="useAccount(account.email)">
+            {{ form.email === account.email ? 'Seleccionada' : 'Usar' }}
+          </BaseButton>
+        </div>
+      </div>
+    </div>
+
     <Form class="space-y-6" @submit="submit">
       <FormInput
         id="email"
@@ -59,6 +78,18 @@ const { signIn } = useAuth()
 const form = reactive({ email: '', password: '' })
 const submitting = ref(false)
 const generalError = ref('')
+
+const DEMO_PASSWORD = 'Demo1234!'
+const demoAccounts = [
+  { label: 'Paciente', email: 'demo.paciente@cuidared.app' },
+  { label: 'Enfermera', email: 'demo.enfermera@cuidared.app' },
+]
+
+function useAccount(email: string) {
+  form.email = email
+  form.password = DEMO_PASSWORD
+  generalError.value = ''
+}
 
 async function submit() {
   submitting.value = true
