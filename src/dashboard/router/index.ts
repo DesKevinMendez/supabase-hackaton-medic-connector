@@ -23,6 +23,7 @@ const router = createRouter({
         { path: '', name: 'dashboard', component: () => import('../modules/home/views/DashboardView.vue') },
         { path: 'requests', name: 'requests', component: () => import('../modules/requests/views/PatientRequestsView.vue'), meta: { role: 'patient' } },
         { path: 'requests/new', name: 'requests.new', component: () => import('../modules/requests/views/PatientRequestsView.vue'), meta: { role: 'patient' } },
+        { path: 'requests/:id', name: 'requests.detail', component: () => import('../modules/requests/views/PatientRequestDetailView.vue'), meta: { role: 'patient' } },
         { path: 'requests/:id/edit', name: 'requests.edit', component: () => import('../modules/requests/views/PatientRequestsView.vue'), meta: { role: 'patient' } },
       ],
     },
