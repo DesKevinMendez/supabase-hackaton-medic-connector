@@ -4,70 +4,77 @@ import SectionHeading from './SectionHeading.astro'
 import SupabaseBadge from './SupabaseBadge.astro'
 
 const features = [
-  {
-    icon: 'key',
-    t: 'Supabase Auth',
-    d: 'Registro e inicio de sesión con correo para familias y profesionales. Cada usuario tiene un rol (familia o profesional) que define lo que puede ver y hacer.',
-  },
-  {
-    icon: 'database',
-    t: 'Postgres + Row Level Security',
-    d: 'Solicitudes, perfiles, postulaciones y reseñas viven en Postgres. Las políticas RLS garantizan que una familia solo vea sus solicitudes y que los datos de salud solo los lea el profesional asignado.',
-  },
-  {
-    icon: 'bolt',
-    t: 'Realtime',
-    d: 'Las nuevas solicitudes y postulaciones aparecen al instante, sin recargar la página. Ideal para cuidados que no pueden esperar.',
-  },
-  {
-    icon: 'folder',
-    t: 'Storage',
-    d: 'Los profesionales suben sus títulos y certificaciones a buckets privados, protegidos con las mismas políticas de acceso.',
-  },
+  { icon: 'key', tag: 'auth', t: 'Auth', d: 'Registro e inicio de sesión para pacientes y profesionales. Cada usuario tiene un rol que define lo que puede ver y hacer.' },
+  { icon: 'bolt', tag: 'realtime', t: 'Realtime', d: 'Las postulaciones aparecen en vivo en la solicitud del paciente, sin recargar la página.' },
+  { icon: 'folder', tag: 'storage', t: 'Storage', d: 'Títulos y certificaciones en buckets privados, protegidos con las mismas políticas de acceso.' },
 ]
 ---
 
-<section id="supabase" aria-labelledby="supabase-title" class="relative overflow-hidden bg-slate-950 py-20 sm:py-28">
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(62,207,142,0.18),transparent_60%)]"></div>
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"></div>
-
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-center"><SupabaseBadge /></div>
-    <div class="mt-6">
+<section id="supabase" aria-labelledby="supabase-title" class="relative isolate overflow-hidden border-b border-line py-20 sm:py-28">
+  <div aria-hidden="true" class="bg-dots absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"></div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center gap-6 text-center">
+      <SupabaseBadge />
       <SectionHeading
         id="supabase-title"
-        dark
         eyebrow="Construido con Supabase"
-        title="Una base sólida para datos que importan"
-        subtitle="CuidaRed nace en el hackathon de Supabase. Toda la plataforma se apoya en Supabase para autenticar usuarios, proteger datos sensibles y comunicar a familias y profesionales en tiempo real. El sitio se despliega en Cloudflare."
+        title="Un backend serio para datos que importan"
+        subtitle="MediConnector nació en el hackathon de Supabase. Postgres, Auth, Realtime y Storage sostienen cada solicitud, postulación y perfil."
       />
     </div>
-    <ul class="mt-16 grid gap-6 md:grid-cols-2">
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-3">
+      <!-- Postgres + RLS: tarjeta grande con código -->
+      <div class="card p-6 sm:p-8 lg:col-span-2 lg:row-span-2">
+        <div class="relative flex h-full flex-col">
+          <div class="flex items-center gap-3">
+            <span class="icon-chip"><Icon name="database" class="h-5 w-5" /></span>
+            <span class="font-mono text-xs text-subtle">postgres + rls</span>
+          </div>
+          <h3 class="mt-5 text-xl font-medium text-fg sm:text-2xl">Postgres + Row Level Security</h3>
+          <p class="mt-2 max-w-xl leading-relaxed">
+            Solicitudes, perfiles y postulaciones viven en Postgres. Las políticas RLS garantizan que un paciente solo vea sus
+            solicitudes, y aceptar una postulación es una única función transaccional.
+          </p>
+          <div class="mt-6 grid flex-1 gap-3 xl:grid-cols-2">
+            <figure class="overflow-hidden rounded-lg border border-line bg-ink">
+              <figcaption class="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[11px] text-subtle">
+                <span>policies.sql</span><span class="text-brand">SQL</span>
+              </figcaption>
+              <pre class="code-block overflow-x-auto p-4 text-fg"><code><span class="tok-c">-- el paciente solo ve sus solicitudes</span>
+<span class="tok-k">create policy</span> <span class="tok-s">"requests_patient_all"</span>
+  <span class="tok-k">on</span> public.care_requests
+  <span class="tok-k">for all to</span> authenticated
+  <span class="tok-k">using</span> (patient_id <span class="tok-p">=</span> <span class="tok-f">auth.uid</span>());</code></pre>
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-line bg-ink">
+              <figcaption class="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[11px] text-subtle">
+                <span>accept.ts</span><span class="text-brand">TS</span>
+              </figcaption>
+              <pre class="code-block overflow-x-auto p-4 text-fg"><code><span class="tok-c">// acepta y cierra la solicitud</span>
+<span class="tok-k">const</span> &#123; error &#125; <span class="tok-p">=</span> <span class="tok-k">await</span> supabase
+  .<span class="tok-f">rpc</span>(<span class="tok-s">'accept_application'</span>, &#123;
+    p_application_id: app.id,
+  &#125;)
+<span class="tok-c">// request.status → </span><span class="tok-s">'matched'</span></code></pre>
+            </figure>
+          </div>
+        </div>
+      </div>
       {
         features.map((f) => (
-          <li class="flex gap-5 rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur transition hover:border-emerald-400/40">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-supabase ring-1 ring-emerald-400/30">
-              <Icon name={f.icon} class="h-6 w-6" />
-            </span>
-            <div>
-              <h3 class="font-display text-lg font-bold text-white">{f.t}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-300">{f.d}</p>
+          <div class="card p-6 sm:p-8">
+            <div class="relative">
+              <div class="flex items-center gap-3">
+                <span class="icon-chip"><Icon name={f.icon} class="h-5 w-5" /></span>
+                <span class="font-mono text-xs text-subtle">{f.tag}</span>
+              </div>
+              <h3 class="mt-5 text-lg font-medium text-fg">{f.t}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{f.d}</p>
             </div>
-          </li>
+          </div>
         ))
       }
-    </ul>
-    <figure class="mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-slate-900 text-left shadow-2xl">
-      <figcaption class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-xs text-slate-400">
-        <span class="h-2.5 w-2.5 rounded-full bg-red-400/70"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
-        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
-        <span class="ml-2">Ejemplo de política RLS</span>
-      </figcaption>
-      <pre class="overflow-x-auto p-5 text-sm leading-relaxed text-slate-200"><code><span class="text-slate-500">-- Una familia solo ve sus propias solicitudes de cuidado</span>
-<span class="text-emerald-300">create policy</span> "familia ve sus solicitudes"
-  <span class="text-emerald-300">on</span> care_requests <span class="text-emerald-300">for select</span>
-  <span class="text-emerald-300">using</span> (family_id = <span class="text-sky-300">auth.uid</span>());</code></pre>
-    </figure>
+    </div>
   </div>
 </section>

@@ -2,29 +2,29 @@
 import SectionHeading from './SectionHeading.astro'
 
 const faqs = [
-  { q: '¿Qué tipo de cuidados puedo solicitar?', a: 'Acompañamiento, administración de medicación, curas, control de signos vitales, apoyo en la movilidad e higiene, y cuidados posoperatorios, entre otros. Tú describes la necesidad y los profesionales con el perfil adecuado postulan.' },
-  { q: '¿Cómo verifican a los profesionales?', a: 'Revisamos el documento de identidad y los títulos o certificaciones que cada profesional sube a la plataforma. Solo los perfiles aprobados muestran la insignia de verificado y pueden postular.' },
-  { q: '¿Cuánto cuesta usar CuidaRed?', a: 'Crear una cuenta y publicar solicitudes es gratis para las familias. Cada profesional define su tarifa y la ves antes de contratar.' },
+  { q: '¿Qué tipo de cuidados puedo solicitar?', a: 'Acompañamiento, administración de medicación, curas, control de signos vitales, apoyo en la movilidad e higiene, y cuidados posoperatorios, entre otros. Tú describes la necesidad y los profesionales con el perfil adecuado se postulan.' },
+  { q: '¿Cómo verifican a los profesionales?', a: 'Revisamos el documento de identidad y los títulos o certificaciones que cada profesional sube a la plataforma. Solo los perfiles aprobados muestran la insignia de verificado.' },
+  { q: '¿Cuánto cuesta usar MediConnector?', a: 'Crear una cuenta y publicar solicitudes es gratis para pacientes y familias. Cada profesional propone su tarifa y la ves antes de aceptar.' },
   { q: '¿Cómo se protegen los datos médicos de mi familiar?', a: 'Los datos se guardan en Postgres con políticas de seguridad a nivel de fila (RLS) de Supabase: solo tú y el profesional asignado pueden acceder a la información de salud.' },
-  { q: 'Soy enfermera o auxiliar, ¿cómo empiezo?', a: 'Crea tu cuenta como profesional, completa tu perfil, sube tus credenciales y, una vez verificado, empezarás a recibir solicitudes de familias de tu zona.' },
-  { q: '¿Qué pasa si no quedo conforme con el servicio?', a: 'Puedes dejar una reseña, reportar cualquier incidencia a nuestro equipo y elegir a otro profesional para las próximas visitas.' },
+  { q: 'Soy médico, enfermera o auxiliar, ¿cómo empiezo?', a: 'Crea tu cuenta como profesional, completa tu perfil y empieza a postularte a solicitudes de pacientes de tu zona.' },
+  { q: '¿MediConnector atiende emergencias?', a: 'No. MediConnector es para cuidados programados a domicilio. En caso de emergencia, llama a tu número local de urgencias.' },
 ]
 ---
 
-<section id="faq" aria-labelledby="faq-title" class="bg-slate-50 py-20 sm:py-28">
+<section id="faq" aria-labelledby="faq-title" class="border-b border-line bg-ink-2 py-20 sm:py-28">
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
     <SectionHeading id="faq-title" eyebrow="Preguntas frecuentes" title="Resolvemos tus dudas" />
-    <div class="mt-12 space-y-3">
+    <div class="mt-12 divide-y divide-line overflow-hidden rounded-xl border border-line bg-ink">
       {
         faqs.map((f) => (
-          <details class="group rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-900/5 open:ring-teal-200">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-medium text-fg transition hover:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand">
               {f.q}
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700 transition group-open:rotate-45" aria-hidden="true">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-line-strong text-brand transition group-open:rotate-45" aria-hidden="true">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
               </span>
             </summary>
-            <p class="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed">{f.a}</p>
           </details>
         ))
       }

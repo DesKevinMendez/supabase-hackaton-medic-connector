@@ -3,38 +3,60 @@ import Logo from './Logo.astro'
 import SupabaseBadge from './SupabaseBadge.astro'
 
 const year = new Date().getFullYear()
+const cols = [
+  {
+    title: 'Producto',
+    links: [
+      { href: '#como-funciona', label: 'Cómo funciona' },
+      { href: '#beneficios', label: 'Beneficios' },
+      { href: '#seguridad', label: 'Seguridad' },
+      { href: '#supabase', label: 'Tecnología' },
+    ],
+  },
+  {
+    title: 'Empieza',
+    links: [
+      { href: '/app/register?rol=familia', label: 'Busco cuidado' },
+      { href: '/app/register?rol=profesional', label: 'Soy profesional' },
+      { href: '#faq', label: 'Preguntas frecuentes' },
+    ],
+  },
+  {
+    title: 'Tu cuenta',
+    links: [
+      { href: '/app/login', label: 'Iniciar sesión' },
+      { href: '/app/register', label: 'Crear cuenta' },
+    ],
+  },
+]
 ---
 
-<footer class="bg-slate-950 text-slate-400">
+<footer class="bg-ink">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid gap-10 md:grid-cols-3">
-      <div>
-        <Logo light />
+    <div class="grid gap-10 md:grid-cols-5">
+      <div class="md:col-span-2">
+        <Logo />
         <p class="mt-4 max-w-xs text-sm leading-relaxed">
-          Conectamos a familias con profesionales de la salud verificados para el cuidado a domicilio de adultos mayores.
+          Conectamos a pacientes y familias con profesionales de la salud verificados para el cuidado a domicilio de adultos mayores.
         </p>
-      </div>
-      <nav aria-label="Pie de página">
-        <p class="text-sm font-semibold text-white">Explora</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><a href="#como-funciona" class="hover:text-white">Cómo funciona</a></li>
-          <li><a href="#beneficios" class="hover:text-white">Beneficios</a></li>
-          <li><a href="#seguridad" class="hover:text-white">Seguridad</a></li>
-          <li><a href="#faq" class="hover:text-white">Preguntas frecuentes</a></li>
-        </ul>
-      </nav>
-      <div>
-        <p class="text-sm font-semibold text-white">Tu cuenta</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><a href="/app/login" class="hover:text-white">Iniciar sesión</a></li>
-          <li><a href="/app/register" class="hover:text-white">Crear cuenta</a></li>
-        </ul>
         <SupabaseBadge class="mt-6" />
       </div>
+      {
+        cols.map((c) => (
+          <nav aria-label={c.title}>
+            <p class="font-mono text-xs uppercase tracking-wider text-subtle">{c.title}</p>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              {c.links.map((l) => (
+                <li><a href={l.href} class="text-muted transition hover:text-fg">{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
     </div>
-    <div class="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs sm:flex-row sm:justify-between">
-      <p>&copy; {year} CuidaRed. Proyecto creado para el hackathon de Supabase.</p>
-      <p>CuidaRed no sustituye la atención de urgencias. En caso de emergencia, llama a tu número local.</p>
+    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:justify-between">
+      <p>&copy; {year} MediConnector. Proyecto creado para el hackathon de Supabase.</p>
+      <p>MediConnector no sustituye la atención de urgencias. En caso de emergencia, llama a tu número local.</p>
     </div>
   </div>
 </footer>

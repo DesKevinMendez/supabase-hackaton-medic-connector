@@ -1,70 +1,75 @@
 ---
 import Icon from './Icon.astro'
 import SectionHeading from './SectionHeading.astro'
-
-const sides = [
-  {
-    title: 'Para familias',
-    icon: 'home',
-    accent: 'teal',
-    steps: [
-      { icon: 'user', t: 'Crea tu cuenta', d: 'Regístrate gratis y añade el perfil de la persona que necesita cuidado.' },
-      { icon: 'clipboard', t: 'Publica tu solicitud', d: 'Describe las necesidades, el horario y la ubicación: curas, medicación, acompañamiento o movilidad.' },
-      { icon: 'search', t: 'Compara postulaciones', d: 'Revisa perfiles verificados, experiencia, tarifas y reseñas de otras familias.' },
-      { icon: 'heart', t: 'Elige y coordina', d: 'Contrata al profesional ideal, chatea en tiempo real y sigue cada visita desde tu panel.' },
-    ],
-  },
-  {
-    title: 'Para profesionales',
-    icon: 'stethoscope',
-    accent: 'emerald',
-    steps: [
-      { icon: 'user', t: 'Crea tu perfil', d: 'Cuéntanos tu especialidad, experiencia, zona de trabajo y disponibilidad.' },
-      { icon: 'badge', t: 'Verifica tus credenciales', d: 'Sube tu título o certificación y obtén la insignia de profesional verificado.' },
-      { icon: 'bell', t: 'Recibe solicitudes', d: 'Te avisamos al instante cuando una familia cercana publica algo que encaja contigo.' },
-      { icon: 'wallet', t: 'Postula y cobra', d: 'Envía tu propuesta, acuerda el servicio y recibe tus pagos de forma segura.' },
-    ],
-  },
-]
 ---
 
-<section id="como-funciona" aria-labelledby="como-funciona-title" class="bg-white py-20 sm:py-28">
+<section id="como-funciona" aria-labelledby="como-funciona-title" class="border-b border-line py-20 sm:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <SectionHeading
       id="como-funciona-title"
       eyebrow="Cómo funciona"
-      title="Encontrar o brindar cuidado, en cuatro pasos"
-      subtitle="Una sola plataforma para las dos partes: familias que buscan tranquilidad y profesionales que buscan oportunidades."
+      title="De la necesidad al cuidado en tres pasos"
+      subtitle="El paciente o su familia publica lo que necesita, los profesionales verificados se postulan y tú eliges con calma."
     />
-    <div class="mt-16 grid gap-8 lg:grid-cols-2">
-      {
-        sides.map((side) => (
-          <div class={`rounded-3xl border p-6 sm:p-10 ${side.accent === 'teal' ? 'border-teal-100 bg-teal-50/60' : 'border-emerald-100 bg-emerald-50/60'}`}>
-            <h3 class="flex items-center gap-3 font-display text-2xl font-bold text-slate-900">
-              <span class={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${side.accent === 'teal' ? 'bg-teal-600' : 'bg-emerald-600'}`}>
-                <Icon name={side.icon} class="h-6 w-6" />
-              </span>
-              {side.title}
-            </h3>
-            <ol class="mt-8 space-y-6">
-              {side.steps.map((s, i) => (
-                <li class="relative flex gap-4">
-                  <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white font-display text-base font-bold shadow-sm ring-1 ${side.accent === 'teal' ? 'text-teal-700 ring-teal-200' : 'text-emerald-700 ring-emerald-200'}`}>
-                    {i + 1}
-                  </span>
-                  <div>
-                    <p class="flex items-center gap-2 font-semibold text-slate-900">
-                      <Icon name={s.icon} class={`h-5 w-5 ${side.accent === 'teal' ? 'text-teal-600' : 'text-emerald-600'}`} />
-                      {s.t}
-                    </p>
-                    <p class="mt-1 text-slate-600">{s.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+
+    <ol class="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
+      <!-- Paso 1: grande -->
+      <li class="card p-6 sm:p-8 lg:col-span-2 lg:row-span-2">
+        <div class="relative flex h-full flex-col">
+          <div class="flex items-center gap-3">
+            <span class="icon-chip"><Icon name="clipboard" class="h-5 w-5" /></span>
+            <span class="font-mono text-xs text-subtle">01 / Paciente</span>
           </div>
-        ))
-      }
-    </div>
+          <h3 class="mt-5 text-xl font-medium text-fg sm:text-2xl">Publica tu necesidad</h3>
+          <p class="mt-2 max-w-lg leading-relaxed">
+            Describe la condición o enfermedad, el tipo de cuidado, el horario y la ubicación: curas, medicación, control de
+            signos vitales, acompañamiento o movilidad.
+          </p>
+          <div class="mt-8 grid flex-1 content-end gap-3 sm:grid-cols-3">
+            {
+              [
+                { k: 'enfermedad', v: 'Alzheimer leve', icon: 'heart' },
+                { k: 'horario', v: 'Noches · 20:00–06:00', icon: 'clock' },
+                { k: 'ubicación', v: 'Santa Tecla', icon: 'map' },
+              ].map((f) => (
+                <div class="rounded-lg border border-line bg-ink p-4">
+                  <p class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-subtle">
+                    <Icon name={f.icon} class="h-3.5 w-3.5 text-brand" />
+                    {f.k}
+                  </p>
+                  <p class="mt-2 text-sm text-fg">{f.v}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </li>
+      <!-- Paso 2 -->
+      <li class="card p-6 sm:p-8">
+        <div class="relative">
+          <div class="flex items-center gap-3">
+            <span class="icon-chip"><Icon name="badge" class="h-5 w-5" /></span>
+            <span class="font-mono text-xs text-subtle">02 / Profesionales</span>
+          </div>
+          <h3 class="mt-5 text-lg font-medium text-fg">Profesionales verificados se postulan</h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            Médicos, enfermeras y auxiliares de tu zona reciben la solicitud al instante y envían su propuesta y tarifa.
+          </p>
+        </div>
+      </li>
+      <!-- Paso 3 -->
+      <li class="card p-6 sm:p-8">
+        <div class="relative">
+          <div class="flex items-center gap-3">
+            <span class="icon-chip"><Icon name="check" class="h-5 w-5" /></span>
+            <span class="font-mono text-xs text-subtle">03 / Paciente</span>
+          </div>
+          <h3 class="mt-5 text-lg font-medium text-fg">Evalúas y aceptas</h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            Compara experiencia, reseñas y precio. Acepta una postulación y la solicitud queda asignada.
+          </p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>

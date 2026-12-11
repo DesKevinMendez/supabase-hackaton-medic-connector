@@ -7,15 +7,15 @@ interface Props {
 }
 
 const {
-  title = 'CuidaRed · Cuidado médico a domicilio para adultos mayores',
-  description = 'CuidaRed conecta a familias que necesitan cuidado médico a domicilio para sus adultos mayores con enfermeros, auxiliares de enfermería y cuidadores certificados y verificados.',
+  title = 'MediConnector · Cuidado médico a domicilio para adultos mayores',
+  description = 'MediConnector conecta a pacientes y familias que necesitan cuidado médico a domicilio para sus adultos mayores con médicos, enfermeros y cuidadores verificados.',
 } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,11 +24,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d9488" />
+    <meta name="theme-color" content="#121212" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="CuidaRed" />
+    <meta property="og:site_name" content="MediConnector" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -36,10 +36,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url)
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
   </head>
-  <body class="bg-white font-sans text-slate-700 antialiased">
+  <body class="bg-ink font-sans text-muted antialiased">
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
       >Saltar al contenido</a
     >
     <slot />
