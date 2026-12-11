@@ -75,7 +75,7 @@ create trigger profiles_updated_at before update on public.profiles for each row
 create trigger care_requests_updated_at before update on public.care_requests for each row execute function public.set_updated_at();
 create trigger applications_updated_at before update on public.applications for each row execute function public.set_updated_at();
 
-create or replace function public.current_role() returns public.user_role
+create or replace function public.my_role() returns public.user_role
 language sql stable security definer set search_path = public as $$
   select role from public.profiles where id = auth.uid()
 $$;
@@ -137,15 +137,15 @@ alter table public.applications enable row level security;
 -- profiles: cualquier usuario autenticado puede ver perfiles; cada uno edita el suyo (sin cambiar su rol)
 create policy "profiles_select" on public.profiles for select to authenticated using (true);
 create policy "profiles_update_own" on public.profiles for update to authenticated
-  using (id = auth.uid()) with check (id = auth.uid() and role = public.current_role());
+  using (id = auth.uid()) with check (id = auth.uid() and role = public.my_role());
 
 -- care_requests
 create policy "requests_patient_all" on public.care_requests for all to authenticated
   using (patient_id = auth.uid())
-  with check (patient_id = auth.uid() and public.current_role() = 'patient');
+  with check (patient_id = auth.uid() and public.my_role() = 'patient');
 create policy "requests_caregiver_select" on public.care_requests for select to authenticated
   using (
-    public.current_role() = 'caregiver'
+    public.my_role() = 'caregiver'
     and (status = 'open' or assigned_caregiver_id = auth.uid() or public.applied_to(id))
   );
 
@@ -154,7 +154,7 @@ create policy "applications_caregiver_select" on public.applications for select 
   using (caregiver_id = auth.uid());
 create policy "applications_caregiver_insert" on public.applications for insert to authenticated
   with check (
-    caregiver_id = auth.uid() and status = 'pending' and public.current_role() = 'caregiver'
+    caregiver_id = auth.uid() and status = 'pending' and public.my_role() = 'caregiver'
     and public.request_is_open(request_id)
   );
 create policy "applications_caregiver_withdraw" on public.applications for update to authenticated
