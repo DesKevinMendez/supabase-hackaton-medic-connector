@@ -38,7 +38,7 @@ Si te falta una función, agrégala en `core/api/` siguiendo el mismo estilo.
    Marcar las que ya postulé.
 5. `feat/my-applications` — **Mis postulaciones** (caregiver, `/applications`): tabs "Postulaciones" (estado, retirar si pending)
    y "Mis pacientes" (`listAssignedRequests`, con contacto del paciente).
-6. `feat/dashboard-home` — **Inicio** (`/`): según rol, `StatCard`s (paciente: solicitudes abiertas, postulaciones recibidas,
+6. ✅ YA HECHA por Claude (PR aparte), sáltala. `feat/dashboard-home` — **Inicio** (`/`): según rol, `StatCard`s (paciente: solicitudes abiertas, postulaciones recibidas,
    asignadas; profesional: oportunidades abiertas, postulaciones pendientes, pacientes asignados) y accesos rápidos.
 
 ## Git
