@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro'
+import SectionHeading from './SectionHeading.astro'
+
+const families = [
+  { icon: 'badge', t: 'Profesionales verificados', d: 'Cada cuidador pasa por una revisión de identidad y credenciales antes de postular.' },
+  { icon: 'clock', t: 'Horarios flexibles', d: 'Visitas puntuales, turnos diarios, noches o fines de semana: tú decides.' },
+  { icon: 'chat', t: 'Comunicación directa', d: 'Chat en tiempo real con el profesional y avisos de cada visita.' },
+  { icon: 'clipboard', t: 'Seguimiento del cuidado', d: 'Historial de servicios y notas en un solo lugar para toda la familia.' },
+]
+const pros = [
+  { icon: 'map', t: 'Trabajo cerca de ti', d: 'Recibe solicitudes filtradas por tu zona y especialidad.' },
+  { icon: 'calendar', t: 'Tú pones la agenda', d: 'Define tu disponibilidad y acepta solo lo que te conviene.' },
+  { icon: 'trending', t: 'Haz crecer tu reputación', d: 'Las reseñas positivas te dan visibilidad ante más familias.' },
+  { icon: 'wallet', t: 'Cobros sin complicaciones', d: 'Pagos seguros y transparentes, sin perseguir a nadie.' },
+]
+---
+
+<section id="beneficios" aria-labelledby="beneficios-title" class="bg-slate-50 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      id="beneficios-title"
+      eyebrow="Beneficios"
+      title="Pensado para quienes cuidan y para quienes confían"
+    />
+    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+      {
+        [
+          { title: 'Para familias', items: families, color: 'text-teal-700 bg-teal-100' },
+          { title: 'Para profesionales de la salud', items: pros, color: 'text-emerald-700 bg-emerald-100' },
+        ].map((g) => (
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-900">{g.title}</h3>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+              {g.items.map((b) => (
+                <li class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <span class={`flex h-11 w-11 items-center justify-center rounded-xl ${g.color}`}>
+                    <Icon name={b.icon} class="h-6 w-6" />
+                  </span>
+                  <p class="mt-4 font-semibold text-slate-900">{b.t}</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{b.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

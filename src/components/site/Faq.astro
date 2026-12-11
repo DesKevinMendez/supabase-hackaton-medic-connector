@@ -1,0 +1,33 @@
+---
+import SectionHeading from './SectionHeading.astro'
+
+const faqs = [
+  { q: '¿Qué tipo de cuidados puedo solicitar?', a: 'Acompañamiento, administración de medicación, curas, control de signos vitales, apoyo en la movilidad e higiene, y cuidados posoperatorios, entre otros. Tú describes la necesidad y los profesionales con el perfil adecuado postulan.' },
+  { q: '¿Cómo verifican a los profesionales?', a: 'Revisamos el documento de identidad y los títulos o certificaciones que cada profesional sube a la plataforma. Solo los perfiles aprobados muestran la insignia de verificado y pueden postular.' },
+  { q: '¿Cuánto cuesta usar CuidaRed?', a: 'Crear una cuenta y publicar solicitudes es gratis para las familias. Cada profesional define su tarifa y la ves antes de contratar.' },
+  { q: '¿Cómo se protegen los datos médicos de mi familiar?', a: 'Los datos se guardan en Postgres con políticas de seguridad a nivel de fila (RLS) de Supabase: solo tú y el profesional asignado pueden acceder a la información de salud.' },
+  { q: 'Soy enfermera o auxiliar, ¿cómo empiezo?', a: 'Crea tu cuenta como profesional, completa tu perfil, sube tus credenciales y, una vez verificado, empezarás a recibir solicitudes de familias de tu zona.' },
+  { q: '¿Qué pasa si no quedo conforme con el servicio?', a: 'Puedes dejar una reseña, reportar cualquier incidencia a nuestro equipo y elegir a otro profesional para las próximas visitas.' },
+]
+---
+
+<section id="faq" aria-labelledby="faq-title" class="bg-slate-50 py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading id="faq-title" eyebrow="Preguntas frecuentes" title="Resolvemos tus dudas" />
+    <div class="mt-12 space-y-3">
+      {
+        faqs.map((f) => (
+          <details class="group rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-900/5 open:ring-teal-200">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">
+              {f.q}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700 transition group-open:rotate-45" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              </span>
+            </summary>
+            <p class="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

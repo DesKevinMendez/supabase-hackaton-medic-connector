@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro'
+import SectionHeading from './SectionHeading.astro'
+import SupabaseBadge from './SupabaseBadge.astro'
+
+const features = [
+  {
+    icon: 'key',
+    t: 'Supabase Auth',
+    d: 'Registro e inicio de sesión con correo para familias y profesionales. Cada usuario tiene un rol (familia o profesional) que define lo que puede ver y hacer.',
+  },
+  {
+    icon: 'database',
+    t: 'Postgres + Row Level Security',
+    d: 'Solicitudes, perfiles, postulaciones y reseñas viven en Postgres. Las políticas RLS garantizan que una familia solo vea sus solicitudes y que los datos de salud solo los lea el profesional asignado.',
+  },
+  {
+    icon: 'bolt',
+    t: 'Realtime',
+    d: 'Las nuevas solicitudes y postulaciones aparecen al instante, sin recargar la página. Ideal para cuidados que no pueden esperar.',
+  },
+  {
+    icon: 'folder',
+    t: 'Storage',
+    d: 'Los profesionales suben sus títulos y certificaciones a buckets privados, protegidos con las mismas políticas de acceso.',
+  },
+]
+---
+
+<section id="supabase" aria-labelledby="supabase-title" class="relative overflow-hidden bg-slate-950 py-20 sm:py-28">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(62,207,142,0.18),transparent_60%)]"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-center"><SupabaseBadge /></div>
+    <div class="mt-6">
+      <SectionHeading
+        id="supabase-title"
+        dark
+        eyebrow="Construido con Supabase"
+        title="Una base sólida para datos que importan"
+        subtitle="CuidaRed nace en el hackathon de Supabase. Toda la plataforma se apoya en Supabase para autenticar usuarios, proteger datos sensibles y comunicar a familias y profesionales en tiempo real. El sitio se despliega en Cloudflare."
+      />
+    </div>
+    <ul class="mt-16 grid gap-6 md:grid-cols-2">
+      {
+        features.map((f) => (
+          <li class="flex gap-5 rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur transition hover:border-emerald-400/40">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-supabase ring-1 ring-emerald-400/30">
+              <Icon name={f.icon} class="h-6 w-6" />
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">{f.t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{f.d}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <figure class="mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-slate-900 text-left shadow-2xl">
+      <figcaption class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-xs text-slate-400">
+        <span class="h-2.5 w-2.5 rounded-full bg-red-400/70"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+        <span class="ml-2">Ejemplo de política RLS</span>
+      </figcaption>
+      <pre class="overflow-x-auto p-5 text-sm leading-relaxed text-slate-200"><code><span class="text-slate-500">-- Una familia solo ve sus propias solicitudes de cuidado</span>
+<span class="text-emerald-300">create policy</span> "familia ve sus solicitudes"
+  <span class="text-emerald-300">on</span> care_requests <span class="text-emerald-300">for select</span>
+  <span class="text-emerald-300">using</span> (family_id = <span class="text-sky-300">auth.uid</span>());</code></pre>
+    </figure>
+  </div>
+</section>

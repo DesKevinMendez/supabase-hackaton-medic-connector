@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow: string
+  title: string
+  subtitle?: string
+  id?: string
+  dark?: boolean
+}
+const { eyebrow, title, subtitle, id, dark = false } = Astro.props
+---
+
+<div class="mx-auto max-w-3xl text-center">
+  <p class:list={['text-sm font-semibold uppercase tracking-widest', dark ? 'text-emerald-300' : 'text-teal-600']}>{eyebrow}</p>
+  <h2 id={id} class:list={['mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl', dark ? 'text-white' : 'text-slate-900']}>{title}</h2>
+  {subtitle && <p class:list={['mt-4 text-lg leading-relaxed', dark ? 'text-slate-300' : 'text-slate-600']}>{subtitle}</p>}
+</div>
