@@ -31,6 +31,12 @@
           <template #actions="{ row }">
             <div class="flex items-center gap-2">
               <IconButton
+                :icon="IconEye"
+                color="primary"
+                :to="{ name: 'requests.detail', params: { id: row.id } }"
+                aria-label="Ver detalle de solicitud"
+              />
+              <IconButton
                 v-if="row.status === 'open'"
                 :icon="IconEdit"
                 color="primary"
@@ -116,7 +122,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { Form } from 'vee-validate'
 import { useRoute, useRouter } from 'vue-router'
-import { IconArrowLeft, IconEdit, IconPlus, IconX } from '@tabler/icons-vue'
+import { IconArrowLeft, IconEdit, IconEye, IconPlus, IconX } from '@tabler/icons-vue'
 import {
   Alert,
   Badge,
