@@ -2,15 +2,18 @@
   <div class="space-y-6">
     <ViewHeader :title="request?.title ?? 'Detalle de solicitud'" subtitle="Revisa el estado y las postulaciones recibidas.">
       <template #right>
-        <BaseButton size="auto" variant="outline" :icon="IconArrowLeft" :to="{ name: 'requests' }">Mis solicitudes</BaseButton>
+        <BaseButton size="auto" variant="outline" :icon="IconArrowLeft" class="inline-block" :to="{ name: 'requests' }">Mis solicitudes</BaseButton>
       </template>
     </ViewHeader>
 
     <Alert v-if="pageError" type="danger">{{ pageError }}</Alert>
 
-    <Card v-if="loading" title="Cargando solicitud…">
-      <p class="text-sm text-gray-600 dark:text-gray-400">Estamos obteniendo la información y las postulaciones.</p>
-    </Card>
+    <template v-if="loading">
+      <SkeletonCard :items="9" columns="sm:grid-cols-2 lg:grid-cols-3" paragraph />
+      <div class="grid gap-5 xl:grid-cols-2">
+        <SkeletonCard v-for="i in 2" :key="i" :items="4" paragraph :actions="2" />
+      </div>
+    </template>
 
     <template v-else-if="request">
       <Card :title="request.title" subtitle="Información publicada por el paciente.">
@@ -100,6 +103,7 @@
 </template>
 
 <script setup lang="ts">
+import { SkeletonCard } from '../../../core/components/skeletons'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { IconArrowLeft, IconCheck } from '@tabler/icons-vue'

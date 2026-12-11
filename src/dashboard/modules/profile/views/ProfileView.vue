@@ -7,9 +7,10 @@
     </ViewHeader>
 
     <Alert v-if="pageError" type="danger">{{ pageError }}</Alert>
-    <Card v-if="loading" title="Cargando perfil…">
-      <p class="text-sm text-gray-600 dark:text-gray-400">Estamos obteniendo tus datos.</p>
-    </Card>
+    <div v-if="loading" class="space-y-6">
+      <SkeletonForm :fields="3" />
+      <SkeletonForm v-if="isCaregiver" :fields="4" textarea />
+    </div>
 
     <Form v-else class="space-y-6" @submit="saveProfile">
       <Card title="Información personal" subtitle="Estos datos ayudan a las personas a comunicarse contigo.">
@@ -40,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import { SkeletonForm } from '../../../core/components/skeletons'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { Form } from 'vee-validate'
 import {
