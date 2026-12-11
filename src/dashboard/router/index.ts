@@ -28,9 +28,13 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, role } = useAuth()
   if (to.matched.some((r) => r.meta.auth) && !isAuthenticated.value) {
     return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  const requiredRole = to.matched.find((r) => r.meta.role)?.meta.role
+  if (requiredRole && isAuthenticated.value && requiredRole !== role.value) {
+    return { name: 'dashboard' }
   }
   if (to.matched.some((r) => r.meta.guest) && isAuthenticated.value) {
     return { name: 'dashboard' }
@@ -38,3 +42,11 @@ router.beforeEach((to) => {
 })
 
 export default router
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    auth?: boolean
+    guest?: boolean
+    role?: 'patient' | 'caregiver'
+  }
+}
