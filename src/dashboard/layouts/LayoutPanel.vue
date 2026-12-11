@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { IconLayoutDashboard, IconLogout } from '@tabler/icons-vue'
+import { IconLayoutDashboard, IconLogout, IconClipboardList } from '@tabler/icons-vue'
 import { Navbar, Sidebar, SnackBar, UserProfileDropdown, useSidebar } from 'ornito'
 import type { DropdownMenuItem, RoutesLink } from 'ornito'
 import { useAuth } from '../core/composables/useAuth'
@@ -15,7 +15,10 @@ const appVersion = '0.1.0'
 const logo = '/favicon.svg'
 
 // Las vistas nuevas se agregan aquí (y en router/index.ts).
-const menu: RoutesLink[] = [{ route: '/', name: 'Inicio', icon: IconLayoutDashboard }]
+const menu = computed<RoutesLink[]>(() => [
+  { route: '/', name: 'Inicio', icon: IconLayoutDashboard },
+  ...(role.value === 'patient' ? [{ route: '/requests', name: 'Mis solicitudes', icon: IconClipboardList }] : []),
+])
 
 const roleLabel = computed(() => (role.value === 'caregiver' ? 'Profesional de salud' : 'Paciente'))
 
