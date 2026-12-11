@@ -2,7 +2,9 @@ import { computed, ref } from 'vue'
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from '../../../lib/supabase'
 
-export type UserRole = 'family' | 'caregiver'
+import type { UserRole } from '../types/database'
+
+export type { UserRole }
 
 const session = ref<Session | null>(null)
 let initialized = false
@@ -11,7 +13,7 @@ export function useAuth() {
   const user = computed<User | null>(() => session.value?.user ?? null)
   const isAuthenticated = computed(() => !!session.value)
   const fullName = computed(() => (user.value?.user_metadata?.full_name as string) || user.value?.email || '')
-  const role = computed<UserRole>(() => (user.value?.user_metadata?.role as UserRole) || 'family')
+  const role = computed<UserRole>(() => (user.value?.user_metadata?.role as UserRole) || 'patient')
   const initials = computed(() =>
     fullName.value
       .split(/[\s@]+/)
@@ -56,5 +58,8 @@ export function useAuth() {
     session.value = null
   }
 
-  return { session, user, isAuthenticated, fullName, role, initials, init, signIn, signUp, signOut }
+  const isPatient = computed(() => role.value === 'patient')
+  const isCaregiver = computed(() => role.value === 'caregiver')
+
+  return { session, user, isPatient, isCaregiver, isAuthenticated, fullName, role, initials, init, signIn, signUp, signOut }
 }

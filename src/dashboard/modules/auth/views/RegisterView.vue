@@ -11,7 +11,7 @@
     </Alert>
 
     <Form v-else class="space-y-6" @submit="submit">
-      <FormSelect id="role" v-model="form.role" name="role" label="Quiero" :options="roleOptions" :rules="requiredRule" />
+      <FormSelect id="role" v-model="form.role" name="role" label="Tipo de cuenta" :options="roleOptions" :rules="requiredRule" />
       <FormInput
         id="full_name"
         v-model="form.fullName"
@@ -65,8 +65,8 @@ import { Alert, BaseButton, Card, FormInput, FormSelect, WarningAlert, yup } fro
 import { useAuth, type UserRole } from '../../../core/composables/useAuth'
 
 const roleOptions = [
-  { value: 'family', label: 'Buscar cuidado para un familiar' },
-  { value: 'caregiver', label: 'Ofrecer cuidados (enfermería / cuidador)' },
+  { value: 'patient', label: 'Soy paciente o familiar: busco cuidado' },
+  { value: 'caregiver', label: 'Soy médico/enfermero: ofrezco cuidados' },
 ]
 const requiredRule = yup.string().required('Este campo es requerido')
 const emailRules = yup.string().required('El correo electrónico es requerido').email('Debe ser un correo válido')
@@ -75,7 +75,7 @@ const passwordRules = yup.string().required('La contraseña es requerida').min(6
 const route = useRoute()
 const router = useRouter()
 const { signUp } = useAuth()
-const initialRole: UserRole = route.query.rol === 'profesional' ? 'caregiver' : 'family'
+const initialRole: UserRole = route.query.rol === 'profesional' ? 'caregiver' : 'patient'
 const form = reactive({ role: initialRole, fullName: '', email: '', password: '' })
 const submitting = ref(false)
 const generalError = ref('')

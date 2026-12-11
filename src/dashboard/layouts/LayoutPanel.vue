@@ -17,7 +17,7 @@ const logo = '/favicon.svg'
 // Las vistas nuevas se agregan aquí (y en router/index.ts).
 const menu: RoutesLink[] = [{ route: '/', name: 'Inicio', icon: IconLayoutDashboard }]
 
-const roleLabel = computed(() => (role.value === 'caregiver' ? 'Cuidador/a' : 'Familia'))
+const roleLabel = computed(() => (role.value === 'caregiver' ? 'Profesional de salud' : 'Paciente'))
 
 const userMenu = computed<DropdownMenuItem[]>(() => [
   {
