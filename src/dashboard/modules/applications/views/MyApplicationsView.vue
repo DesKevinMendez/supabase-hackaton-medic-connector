@@ -3,18 +3,16 @@
     <ViewHeader title="Mis postulaciones" subtitle="Sigue tus respuestas y revisa los pacientes que tienes asignados." />
     <Alert v-if="pageError" type="danger">{{ pageError }}</Alert>
 
-    <Card v-if="loading" title="Cargando actividad…">
-      <p class="text-sm text-gray-600 dark:text-gray-400">Estamos consultando tus postulaciones y asignaciones.</p>
-    </Card>
+    <div v-if="loading" class="grid gap-5 xl:grid-cols-2">
+      <SkeletonCard v-for="i in 4" :key="i" :items="4" :actions="1" />
+    </div>
 
     <template v-else>
-      <Card>
-        <Tabs v-model="activeTab" :tabs="tabs" variant="underline" label="Mis postulaciones y pacientes" />
-      </Card>
-
-      <template v-if="activeTab === 0">
+      <Tabs v-model="activeTab" :tabs="tabs" variant="underline" label="Mis postulaciones y pacientes">
+      <template #tab-0>
+      <div class="space-y-6 pt-4">
         <Card v-if="applications.length === 0" title="Aún no tienes postulaciones" subtitle="Cuando te postules a una oportunidad, podrás seguirla aquí.">
-          <BaseButton size="auto" :icon="IconSearch" :to="{ name: 'opportunities' }">Buscar solicitudes</BaseButton>
+          <BaseButton size="auto" :icon="IconSearch" class="inline-block" :to="{ name: 'opportunities' }">Buscar solicitudes</BaseButton>
         </Card>
         <div v-else class="grid gap-5 xl:grid-cols-2">
           <Card v-for="application in applications" :key="application.id" :title="application.request.title" :subtitle="`${application.request.city} · ${application.request.condition}`">
@@ -35,9 +33,11 @@
             </div>
           </Card>
         </div>
+      </div>
       </template>
 
-      <template v-else>
+      <template #tab-1>
+      <div class="space-y-6 pt-4">
         <Card v-if="assignedRequests.length === 0" title="Aún no tienes pacientes asignados" subtitle="Cuando una familia te acepte, sus datos aparecerán aquí." />
         <div v-else class="grid gap-5 xl:grid-cols-2">
           <Card v-for="request in assignedRequests" :key="request.id" :title="request.patient.full_name" :subtitle="request.title">
@@ -62,7 +62,9 @@
             </div>
           </Card>
         </div>
+      </div>
       </template>
+      </Tabs>
     </template>
 
     <ConfirmationModal
@@ -77,6 +79,7 @@
 </template>
 
 <script setup lang="ts">
+import { SkeletonCard } from '../../../core/components/skeletons'
 import { onMounted, ref } from 'vue'
 import { IconSearch, IconX } from '@tabler/icons-vue'
 import {

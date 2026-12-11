@@ -12,9 +12,9 @@
       </Form>
     </Card>
 
-    <Card v-if="loading" title="Buscando solicitudes…">
-      <p class="text-sm text-gray-600 dark:text-gray-400">Estamos revisando las oportunidades disponibles.</p>
-    </Card>
+    <div v-if="loading" class="grid gap-5 xl:grid-cols-2">
+      <SkeletonCard v-for="i in 4" :key="i" :items="5" paragraph :actions="2" />
+    </div>
     <Card v-else-if="requests.length === 0" title="No encontramos solicitudes" subtitle="Prueba con otros términos o vuelve más tarde.">
       <p class="text-sm text-gray-600 dark:text-gray-400">Las solicitudes abiertas aparecerán aquí cuando las familias publiquen una necesidad.</p>
     </Card>
@@ -79,6 +79,7 @@
 </template>
 
 <script setup lang="ts">
+import { SkeletonCard } from '../../../core/components/skeletons'
 import { onMounted, reactive, ref } from 'vue'
 import { Form } from 'vee-validate'
 import { IconSearch, IconSend } from '@tabler/icons-vue'

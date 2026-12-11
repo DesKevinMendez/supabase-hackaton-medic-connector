@@ -2,24 +2,25 @@
   <div class="space-y-6">
     <ViewHeader :title="`Hola, ${firstName}`" :subtitle="subtitle">
       <template #right>
-        <BaseButton v-if="isPatient" size="auto" :icon="IconPlus" :to="{ name: 'requests.new' }">Nueva solicitud</BaseButton>
-        <BaseButton v-else size="auto" :icon="IconSearch" to="/opportunities">Buscar pacientes</BaseButton>
+        <BaseButton v-if="isPatient" size="auto" :icon="IconPlus" class="inline-block" :to="{ name: 'requests.new' }">Nueva solicitud</BaseButton>
+        <BaseButton v-else size="auto" :icon="IconSearch" class="inline-block" to="/opportunities">Buscar pacientes</BaseButton>
       </template>
     </ViewHeader>
 
     <Alert v-if="error" type="danger">{{ error }}</Alert>
 
     <div class="grid gap-4 sm:grid-cols-3">
-      <StatCard v-for="stat in stats" :key="stat.title" :title="stat.title" :value="loading ? '…' : stat.value" :description="stat.description" />
+      <SkeletonStats v-if="loading" />
+      <StatCard v-for="stat in stats" v-else :key="stat.title" :title="stat.title" :value="stat.value" :description="stat.description" />
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
       <Card class="lg:col-span-2" :title="isPatient ? 'Mis solicitudes recientes' : 'Oportunidades recientes'" :subtitle="isPatient ? 'Estado de tus solicitudes de cuidado' : 'Pacientes que buscan cuidado ahora'">
         <template #headerButtons>
-          <BaseButton size="small" variant="outline" :to="isPatient ? '/requests' : '/opportunities'">Ver todas</BaseButton>
+          <BaseButton size="small" variant="outline" class="inline-block" :to="isPatient ? '/requests' : '/opportunities'">Ver todas</BaseButton>
         </template>
 
-        <div v-if="loading" class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">Cargando…</div>
+        <SkeletonList v-if="loading" :rows="4" />
         <div v-else-if="!recent.length" class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">
           {{ isPatient ? 'Aún no has publicado solicitudes.' : 'No hay solicitudes abiertas por ahora.' }}
         </div>
@@ -46,7 +47,7 @@
 
       <Card title="Accesos rápidos">
         <div class="flex flex-wrap gap-3">
-          <BaseButton v-for="link in quickLinks" :key="link.label" size="auto" variant="outline" :icon="link.icon" :to="link.to">
+          <BaseButton v-for="link in quickLinks" :key="link.label" size="auto" variant="outline" class="inline-block" :icon="link.icon" :to="link.to">
             {{ link.label }}
           </BaseButton>
         </div>
@@ -56,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { SkeletonList, SkeletonStats } from '../../../core/components/skeletons'
 import { computed, onMounted, ref } from 'vue'
 import { IconClipboardList, IconPlus, IconSearch, IconSend, IconUser, IconUsers } from '@tabler/icons-vue'
 import { Alert, Badge, BaseButton, Card, StatCard, ViewHeader } from 'ornito'

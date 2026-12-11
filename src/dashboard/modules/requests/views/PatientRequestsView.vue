@@ -17,8 +17,8 @@
     <Alert v-if="pageError" type="danger">{{ pageError }}</Alert>
 
     <template v-if="!isForm">
-      <Card v-if="loading" title="Cargando solicitudes…">
-        <p class="text-sm text-gray-600 dark:text-gray-400">Estamos buscando tus solicitudes.</p>
+      <Card v-if="loading">
+        <TableSkeleton :columns="columns" :rows="4" show-actions />
       </Card>
       <Card v-else-if="requests.length === 0" title="Aún no tienes solicitudes" subtitle="Publica tu primera solicitud para encontrar el apoyo que necesitas.">
         <BaseButton size="auto" :icon="IconPlus" @click="router.push({ name: 'requests.new' })">Crear solicitud</BaseButton>
@@ -134,6 +134,7 @@ import {
   FormSelect,
   FormTextarea,
   IconButton,
+  TableSkeleton,
   ViewHeader,
   useMessages,
   yup,
