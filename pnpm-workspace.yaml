@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: false
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@astrojs/internal-helpers@0.14.0'
+  - '@astrojs/runtime@0.1.4'
+  - '@astrojs/vue-renderer@0.1.4'
+  - '@astrojs/vue@7.1.7'

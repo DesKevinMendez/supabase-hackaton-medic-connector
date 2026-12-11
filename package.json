@@ -1,0 +1,25 @@
+{
+  "name": "create",
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate-types": "wrangler types"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/vue": "^7.1.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import 'ornito/theme.css';
+@source '../../node_modules/ornito/dist';
+@source '.';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --ds-color-primary: #0d9488;
+}
