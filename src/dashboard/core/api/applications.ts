@@ -68,3 +68,13 @@ export function onApplicationsChange(requestId: string, callback: () => void): (
     supabase.removeChannel(channel)
   }
 }
+
+/** Paciente: cuántas postulaciones pendientes tiene en sus solicitudes (RLS limita a las suyas). */
+export async function countPendingReceivedApplications(): Promise<number> {
+  const { count, error } = await supabase
+    .from('applications')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'pending')
+  if (error) throw error
+  return count ?? 0
+}
