@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro'
+import SectionHeading from './SectionHeading.astro'
+
+const items = [
+  { icon: 'badge', t: 'Verificación de credenciales', d: 'Revisamos documento de identidad, títulos y certificaciones de enfermería antes de activar un perfil profesional.' },
+  { icon: 'star', t: 'Reseñas reales', d: 'Solo las familias que contrataron un servicio pueden dejar una reseña. Sin valoraciones falsas.' },
+  { icon: 'lock', t: 'Pagos seguros', d: 'El pago se procesa por la plataforma y se libera al profesional cuando el servicio se completa.' },
+  { icon: 'shield', t: 'Privacidad de datos de salud', d: 'La información médica solo la ven la familia y el profesional asignado, protegida a nivel de base de datos.' },
+]
+---
+
+<section id="seguridad" aria-labelledby="seguridad-title" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      id="seguridad-title"
+      eyebrow="Confianza y seguridad"
+      title="Tu tranquilidad es nuestra prioridad"
+      subtitle="Dejar entrar a alguien en casa requiere confianza. Por eso cada paso de CuidaRed está diseñado para protegerte."
+    />
+    <ul class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((i) => (
+          <li class="relative overflow-hidden rounded-3xl border border-slate-200 p-7">
+            <div aria-hidden="true" class="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-teal-50" />
+            <span class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white shadow-md shadow-teal-500/30">
+              <Icon name={i.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="relative mt-5 font-display text-lg font-bold text-slate-900">{i.t}</h3>
+            <p class="relative mt-2 text-sm leading-relaxed text-slate-600">{i.d}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

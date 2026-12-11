@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro'
+import SectionHeading from './SectionHeading.astro'
+
+const sides = [
+  {
+    title: 'Para familias',
+    icon: 'home',
+    accent: 'teal',
+    steps: [
+      { icon: 'user', t: 'Crea tu cuenta', d: 'Regístrate gratis y añade el perfil de la persona que necesita cuidado.' },
+      { icon: 'clipboard', t: 'Publica tu solicitud', d: 'Describe las necesidades, el horario y la ubicación: curas, medicación, acompañamiento o movilidad.' },
+      { icon: 'search', t: 'Compara postulaciones', d: 'Revisa perfiles verificados, experiencia, tarifas y reseñas de otras familias.' },
+      { icon: 'heart', t: 'Elige y coordina', d: 'Contrata al profesional ideal, chatea en tiempo real y sigue cada visita desde tu panel.' },
+    ],
+  },
+  {
+    title: 'Para profesionales',
+    icon: 'stethoscope',
+    accent: 'emerald',
+    steps: [
+      { icon: 'user', t: 'Crea tu perfil', d: 'Cuéntanos tu especialidad, experiencia, zona de trabajo y disponibilidad.' },
+      { icon: 'badge', t: 'Verifica tus credenciales', d: 'Sube tu título o certificación y obtén la insignia de profesional verificado.' },
+      { icon: 'bell', t: 'Recibe solicitudes', d: 'Te avisamos al instante cuando una familia cercana publica algo que encaja contigo.' },
+      { icon: 'wallet', t: 'Postula y cobra', d: 'Envía tu propuesta, acuerda el servicio y recibe tus pagos de forma segura.' },
+    ],
+  },
+]
+---
+
+<section id="como-funciona" aria-labelledby="como-funciona-title" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      id="como-funciona-title"
+      eyebrow="Cómo funciona"
+      title="Encontrar o brindar cuidado, en cuatro pasos"
+      subtitle="Una sola plataforma para las dos partes: familias que buscan tranquilidad y profesionales que buscan oportunidades."
+    />
+    <div class="mt-16 grid gap-8 lg:grid-cols-2">
+      {
+        sides.map((side) => (
+          <div class={`rounded-3xl border p-6 sm:p-10 ${side.accent === 'teal' ? 'border-teal-100 bg-teal-50/60' : 'border-emerald-100 bg-emerald-50/60'}`}>
+            <h3 class="flex items-center gap-3 font-display text-2xl font-bold text-slate-900">
+              <span class={`flex h-11 w-11 items-center justify-center rounded-xl text-white ${side.accent === 'teal' ? 'bg-teal-600' : 'bg-emerald-600'}`}>
+                <Icon name={side.icon} class="h-6 w-6" />
+              </span>
+              {side.title}
+            </h3>
+            <ol class="mt-8 space-y-6">
+              {side.steps.map((s, i) => (
+                <li class="relative flex gap-4">
+                  <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white font-display text-base font-bold shadow-sm ring-1 ${side.accent === 'teal' ? 'text-teal-700 ring-teal-200' : 'text-emerald-700 ring-emerald-200'}`}>
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p class="flex items-center gap-2 font-semibold text-slate-900">
+                      <Icon name={s.icon} class={`h-5 w-5 ${side.accent === 'teal' ? 'text-teal-600' : 'text-emerald-600'}`} />
+                      {s.t}
+                    </p>
+                    <p class="mt-1 text-slate-600">{s.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

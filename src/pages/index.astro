@@ -1,16 +1,26 @@
 ---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Header from '../components/site/Header.astro'
+import Hero from '../components/site/Hero.astro'
+import HowItWorks from '../components/site/HowItWorks.astro'
+import Benefits from '../components/site/Benefits.astro'
+import Trust from '../components/site/Trust.astro'
+import BuiltWithSupabase from '../components/site/BuiltWithSupabase.astro'
+import Faq from '../components/site/Faq.astro'
+import FinalCta from '../components/site/FinalCta.astro'
+import Footer from '../components/site/Footer.astro'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <HowItWorks />
+    <Benefits />
+    <Trust />
+    <BuiltWithSupabase />
+    <Faq />
+    <FinalCta />
+  </main>
+  <Footer />
+</SiteLayout>
