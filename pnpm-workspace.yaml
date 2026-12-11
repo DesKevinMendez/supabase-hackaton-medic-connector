@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: false
+  vue-demi: false
   workerd: true
 minimumReleaseAgeExclude:
   - '@astrojs/internal-helpers@0.14.0'
