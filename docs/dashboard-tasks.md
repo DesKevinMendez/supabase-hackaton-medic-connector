@@ -1,4 +1,4 @@
-# Dashboard CuidaRed — tareas de vistas
+# Dashboard MediConnector — tareas de vistas
 
 App Vue + Ornito en `src/dashboard/`, servida en `/app/*` (vue-router con base `/app/`).
 Backend: Supabase. **No llames a `supabase` directo desde las vistas**: usa las funciones de

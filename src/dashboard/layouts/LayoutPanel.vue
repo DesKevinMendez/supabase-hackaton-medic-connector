@@ -48,7 +48,7 @@ watch(
         <Sidebar
           :is-collapsed="isCollapsed"
           :logo="logo"
-          title="CuidaRed"
+          title="MediConnector"
           subtitle="Cuidado a domicilio"
           :version="appVersion"
           :menu-items="menu"
@@ -64,7 +64,7 @@ watch(
         <Sidebar
           :is-collapsed="false"
           :logo="logo"
-          title="CuidaRed"
+          title="MediConnector"
           subtitle="Cuidado a domicilio"
           :version="appVersion"
           :menu-items="menu"
