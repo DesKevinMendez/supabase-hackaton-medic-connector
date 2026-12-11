@@ -58,7 +58,7 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { Form } from 'vee-validate'
 import { IconLock, IconMail, IconUser } from '@tabler/icons-vue'
 import { Alert, BaseButton, Card, FormInput, FormSelect, WarningAlert, yup } from 'ornito'
@@ -72,9 +72,11 @@ const requiredRule = yup.string().required('Este campo es requerido')
 const emailRules = yup.string().required('El correo electrónico es requerido').email('Debe ser un correo válido')
 const passwordRules = yup.string().required('La contraseña es requerida').min(6, 'Mínimo 6 caracteres')
 
+const route = useRoute()
 const router = useRouter()
 const { signUp } = useAuth()
-const form = reactive({ role: 'family' as UserRole, fullName: '', email: '', password: '' })
+const initialRole: UserRole = route.query.rol === 'profesional' ? 'caregiver' : 'family'
+const form = reactive({ role: initialRole, fullName: '', email: '', password: '' })
 const submitting = ref(false)
 const generalError = ref('')
 const confirmationSent = ref(false)

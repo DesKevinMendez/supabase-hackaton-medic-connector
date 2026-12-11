@@ -25,3 +25,5 @@ pnpm-debug.log*
 
 .wrangler/
 worker-configuration.d.ts
+
+.claude/worktrees/
